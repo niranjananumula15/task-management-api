@@ -1,414 +1,270 @@
-# \# Task Management Application
+# Task Management Application
+
+A full-stack task management application built with **FastAPI, React, PostgreSQL, and Docker**. It provides secure user authentication and a complete task management experience through a RESTful API and an interactive frontend.
+
+## Features
+
+### Backend
+- RESTful API built with FastAPI
+- User registration and login
+- JWT-based authentication and authorization
+- Secure password hashing
+- Complete task CRUD operations
+- User-specific task access and authorization
+- Task filtering and search
+- Sorting and pagination
+- Task priorities (Low, Medium, High)
+- Due-date management
+- Input validation and structured exception handling
+- PostgreSQL integration using SQLAlchemy
+- Database migrations using Alembic
+- Automated testing using pytest
+
+### Frontend
+- React-based user interface
+- User login and authentication
+- Task dashboard
+- Create, edit, and delete tasks
+- Task search, filtering, and sorting
+- Priority management
+- Due-date tracking and overdue indicators
+- Responsive interface
+- Form validation and error handling
+
+### DevOps
+- Dockerized frontend and backend
+- PostgreSQL container
+- Docker Compose orchestration
+- Nginx configuration for frontend serving and API proxying
+- Automated database migrations during backend startup
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | React, JavaScript, HTML, CSS |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Authentication | JWT, OAuth2 |
+| Password Security | pwdlib |
+| Database Migrations | Alembic |
+| Testing | pytest |
+| API Documentation | Swagger UI, OpenAPI |
+| Web Server | Nginx |
+| Containerization | Docker, Docker Compose |
+| Version Control | Git, GitHub |
+
+## Project Architecture
+
+```text
+task-management-api/
+│
+├── app/
+│   ├── models/
+│   ├── routers/
+│   ├── schemas/
+│   ├── main.py
+│   ├── database.py
+│   ├── config.py
+│   ├── security.py
+│   ├── dependencies.py
+│   └── exceptions.py
+│
+├── alembic/
+│   └── versions/
+│
+├── frontend/
+│   ├── src/
+│   ├── Dockerfile
+│   └── nginx.conf
+│
+├── tests/
+├── docker-compose.yml
+├── Dockerfile
+├── requirements.txt
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
 
-# 
+- Git
+- Docker Desktop
+- Docker Compose
 
-# A full-stack task management application built with \*\*FastAPI, PostgreSQL, SQLAlchemy, and React\*\*. The application provides secure user authentication and task management features through a RESTful API and an interactive frontend.
+### 1. Clone the Repository
 
-# 
+```bash
+git clone https://github.com/niranjananumula15/task-management-api.git
 
-# \## Features
+cd task-management-api
+```
 
-# 
+### 2. Configure Environment Variables
 
-# \### Backend
+Create the required `.env` file based on the project's configuration.
 
-# \- RESTful API built with FastAPI.
+Configure the database connection and authentication secret key according to your local setup.
 
-# \- User registration and login.
+**Important:** Never commit database passwords, JWT secrets, or other sensitive credentials to GitHub.
 
-# \- JWT-based authentication and authorization.
+### 3. Start the Application Using Docker
 
-# \- Secure password hashing.
+Build the images and start all services:
 
-# \- Create, read, update, and delete tasks.
+```bash
+docker compose up --build -d
+```
 
-# \- User-specific task access.
+Docker Compose starts:
 
-# \- Task filtering by completion status.
+- FastAPI backend
+- PostgreSQL database
+- React frontend served through Nginx
 
-# \- Search and sorting functionality.
+Database migrations are applied during backend startup.
 
-# \- Task priorities and due dates.
+### 4. Access the Application
 
-# \- Pagination support.
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend API | http://localhost:8000 |
+| Swagger UI | http://localhost:8000/docs |
+| OpenAPI Schema | http://localhost:8000/openapi.json |
 
-# \- Input validation and structured error handling.
+### 5. Verify Running Containers
 
-# \- PostgreSQL integration using SQLAlchemy.
+```bash
+docker compose ps
+```
 
-# \- Automated tests using pytest.
+View application logs:
 
-# 
+```bash
+docker compose logs -f
+```
 
-# \### Frontend
+Stop the application:
 
-# \- React-based user interface.
+```bash
+docker compose down
+```
 
-# \- User login and authentication.
+This stops the containers without deleting the database volume.
 
-# \- Task dashboard.
+## Local Development Setup
 
-# \- Create, edit, and delete tasks.
+For development without Docker:
 
-# \- Task search, filtering, and sorting.
+### Backend
 
-# \- Priority management.
+Create and activate a Python virtual environment:
 
-# \- Due-date tracking and overdue indicators.
+```bash
+python -m venv venv
+```
 
-# \- Responsive interface.
+Windows PowerShell:
 
-# \- Form validation and error handling.
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
-# 
+Install dependencies:
 
-# \## Tech Stack
+```bash
+pip install -r requirements.txt
+```
 
-# 
+Configure the required environment variables and PostgreSQL database connection.
 
-# | Category | Technologies |
+Apply database migrations:
 
-# |---|---|
+```bash
+alembic upgrade head
+```
 
-# | Backend | Python, FastAPI |
+Start the FastAPI server:
 
-# | Frontend | React, JavaScript, HTML, CSS |
+```bash
+uvicorn app.main:app --reload
+```
 
-# | Database | PostgreSQL |
+Backend API: http://127.0.0.1:8000
 
-# | ORM | SQLAlchemy |
+### Frontend
 
-# | Authentication | JWT, OAuth2 |
+Navigate to the frontend directory:
 
-# | Password Security | pwdlib |
+```bash
+cd frontend
+```
 
-# | Testing | pytest |
+Install dependencies:
 
-# | API Documentation | Swagger UI, OpenAPI |
+```bash
+npm install
+```
 
-# | Version Control | Git, GitHub |
+Start the development server:
 
-# 
+```bash
+npm run dev
+```
 
-# \## Project Structure
+Use the local URL displayed in the terminal.
 
-# 
+## API Endpoints
 
-# ```text
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/users/register` | Register a new user |
+| POST | `/auth/login` | Authenticate and obtain an access token |
+| GET | `/auth/me` | Retrieve the authenticated user |
+| POST | `/tasks/` | Create a task |
+| GET | `/tasks/` | Retrieve tasks |
+| GET | `/tasks/{task_id}` | Retrieve a specific task |
+| PUT | `/tasks/{task_id}` | Update a task |
+| DELETE | `/tasks/{task_id}` | Delete a task |
 
-# task-management-api/
+Protected endpoints require a valid access token.
 
-# │
+For interactive API exploration, visit `/docs`.
 
-# ├── app/
+## Running Tests
 
-# │   ├── models/
+Run the backend test suite from the project root:
 
-# │   ├── routers/
+```bash
+pytest
+```
 
-# │   ├── schemas/
+**Test status:** 30 tests passed during project verification.
 
-# │   ├── main.py
+## Security
 
-# │   ├── database.py
+- Secure password hashing
+- JWT-based authentication
+- User-specific task authorization
+- Environment-based configuration
+- Request validation using Pydantic
+- Protected API endpoints
 
-# │   ├── config.py
+## Future Enhancements
 
-# │   ├── security.py
+- Cloud deployment
+- CI/CD automation
+- Additional analytics and productivity insights
 
-# │   ├── dependencies.py
+## Author
 
-# │   └── exceptions.py
+**Niranjan Reddy**
 
-# │
+GitHub: [niranjananumula15](https://github.com/niranjananumula15)
 
-# ├── tests/
+---
 
-# ├── alembic/
-
-# ├── frontend/
-
-# ├── .gitignore
-
-# ├── requirements.txt
-
-# └── README.md
-
-# ```
-
-# 
-
-# \*The structure above is a high-level overview. Your actual project folders may contain additional files.\*
-
-# 
-
-# \## Getting Started
-
-# 
-
-# \### Prerequisites
-
-# 
-
-# \- Python 3.10 or later
-
-# \- Node.js and npm
-
-# \- PostgreSQL
-
-# \- Git
-
-# 
-
-# \### 1. Clone the repository
-
-# 
-
-# ```bash
-
-# git clone https://github.com/niranjananumula15/task-management-api.git
-
-# cd task-management-api
-
-# ```
-
-# 
-
-# \### 2. Backend Setup
-
-# 
-
-# Create and activate a virtual environment:
-
-# 
-
-# ```bash
-
-# python -m venv venv
-
-# ```
-
-# 
-
-# Windows PowerShell:
-
-# 
-
-# ```powershell
-
-# .\\venv\\Scripts\\Activate.ps1
-
-# ```
-
-# 
-
-# Install dependencies:
-
-# 
-
-# ```bash
-
-# pip install -r requirements.txt
-
-# ```
-
-# 
-
-# \### 3. Environment Configuration
-
-# 
-
-# Create a `.env` file in the appropriate backend configuration directory and configure the required database and authentication settings.
-
-# 
-
-# Keep secret keys and database credentials out of source control.
-
-# 
-
-# \### 4. Database Setup
-
-# 
-
-# Create a PostgreSQL database and configure the database connection in your environment settings.
-
-# 
-
-# Run the project's database migrations if required.
-
-# 
-
-# \### 5. Start the Backend
-
-# 
-
-# ```bash
-
-# uvicorn app.main:app --reload
-
-# ```
-
-# 
-
-# Backend API:
-
-# 
-
-# ```text
-
-# http://127.0.0.1:8000
-
-# ```
-
-# 
-
-# Interactive API documentation:
-
-# 
-
-# ```text
-
-# http://127.0.0.1:8000/docs
-
-# ```
-
-# 
-
-# \### 6. Frontend Setup
-
-# 
-
-# Navigate to the frontend directory:
-
-# 
-
-# ```bash
-
-# cd frontend
-
-# ```
-
-# 
-
-# Install dependencies:
-
-# 
-
-# ```bash
-
-# npm install
-
-# ```
-
-# 
-
-# Start the frontend:
-
-# 
-
-# ```bash
-
-# npm run dev
-
-# ```
-
-# 
-
-# Use the local URL displayed in your terminal to access the application.
-
-# 
-
-# \## API Endpoints
-
-# 
-
-# | Method | Endpoint | Description |
-
-# |---|---|---|
-
-# | POST | `/users/register` | Register a new user |
-
-# | POST | `/auth/login` | Authenticate and obtain an access token |
-
-# | GET | `/auth/me` | Retrieve the authenticated user |
-
-# | POST | `/tasks/` | Create a task |
-
-# | GET | `/tasks/` | Retrieve tasks |
-
-# | GET | `/tasks/{task\_id}` | Retrieve a specific task |
-
-# | PUT | `/tasks/{task\_id}` | Update a task |
-
-# | DELETE | `/tasks/{task\_id}` | Delete a task |
-
-# 
-
-# Protected endpoints require a valid access token.
-
-# 
-
-# \## Running Tests
-
-# 
-
-# Run the backend test suite from the project root:
-
-# 
-
-# ```bash
-
-# pytest
-
-# ```
-
-# 
-
-# \## Security
-
-# 
-
-# \- Passwords are securely hashed.
-
-# \- JWT-based authentication protects private endpoints.
-
-# \- Users can access and manage their own tasks.
-
-# \- Environment variables are used for sensitive configuration.
-
-# \- Request data is validated using Pydantic schemas.
-
-# 
-
-# \## Future Enhancements
-
-# 
-
-# \- Docker-based deployment.
-
-# \- Cloud deployment.
-
-# \- CI/CD automation.
-
-# \- Additional analytics and productivity insights.
-
-# 
-
-# \## Author
-
-# 
-
-# \*\*Niranjan Reddy\*\*
-
-# 
-
-# GitHub: \[niranjananumula15](https://github.com/niranjananumula15)
-
-# 
-
-# \---
-
-# 
-
-# If you find this project useful, feel free to explore the repository and its implementation.
-
+If you find this project useful, feel free to explore the repository and its implementation.
