@@ -1,9 +1,24 @@
+
+# Python
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
-.git/
+.coverage
+htmlcov/
+
+# Frontend (built separately)
+frontend/
+
+# Environment and secrets
 .env
+.env.*
+
+# Git and editor files
+.git/
 .idea/
 .vscode/
+
+# Tests and local artifacts
 tests/
+screenshots/
